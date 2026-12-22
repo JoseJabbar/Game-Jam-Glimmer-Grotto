@@ -17,7 +17,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] Vector2 deathKick = new Vector2(10f, 20f);   // his last velocity
     [SerializeField] GameObject bullet;   // the Bullet prefab: what Evren fires
     [SerializeField] Transform gun;       // the Gun child: where the stars appear
- 
+    [SerializeField] bool canDoubleJump = false;   // Inspector'da 4. level için işaretli
+
     // The Animator finds parameters by number. We work out the numbers for the
     // parameter names once, so each name is typed in exactly one place.
     static readonly int IsRunningHash = Animator.StringToHash("isRunning");
@@ -33,6 +34,7 @@ public class PlayerMovement : MonoBehaviour
     int dangerMask;      // the Enemy and Hazards layers together, as one layer mask
     float gravityScaleAtStart;   // Evren's own Gravity Scale, from the Inspector
     bool isAlive = true;         // false once an enemy or a hazard has caught him
+    bool canAirJump;   // havada ek zıplama hakkı
  
     void Start()
     {
@@ -67,14 +69,19 @@ public class PlayerMovement : MonoBehaviour
     void OnJump(InputValue value)
     {
         if (!isAlive) return;   // a caught explorer does not jump either
- 
-        // Feet not on the Ground layer? Then leave the method: no jump.
-        if (!feetCollider.IsTouchingLayers(groundMask)) return;
- 
-        if (value.isPressed)
+        if (!value.isPressed) return;
+       
+        bool isGrounded = feetCollider.IsTouchingLayers(groundMask);
+       
+        if (isGrounded)
         {
-            // Set the vertical speed to jumpSpeed; keep the horizontal speed.
-            body.linearVelocity = new Vector2(body.linearVelocity.x, jumpSpeed);
+            Jump();
+            canAirJump = canDoubleJump;   // açıksa havada bir zıplama hakkı ver
+        }
+        else if (canAirJump)
+        {
+            Jump();
+            canAirJump = false;  // ikinci zıplama hakkını tüket
         }
     }
  
@@ -98,6 +105,12 @@ public class PlayerMovement : MonoBehaviour
  
         animator.SetBool(IsRunningHash, IsMovingHorizontally());
     }
+
+    void Jump()
+    {
+        body.linearVelocity = new Vector2(body.linearVelocity.x, jumpSpeed);
+    }
+
  
     void FlipSprite()
     {
