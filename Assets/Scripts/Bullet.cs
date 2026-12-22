@@ -38,6 +38,6 @@ public class Bullet : MonoBehaviour
             return;
         }
  
-        Destroy(gameObject, 1f);   // a wall: stick in it for a second, then go
+        Destroy(gameObject, 0.4f);   // a wall: stick in it for a second, then go
     }
 }
