@@ -34,6 +34,7 @@ public class PlayerMovement : MonoBehaviour
     int dangerMask;      // the Enemy and Hazards layers together, as one layer mask
     float gravityScaleAtStart;   // Evren's own Gravity Scale, from the Inspector
     bool isAlive = true;         // false once an enemy or a hazard has caught him
+    public bool IsAlive => isAlive;
     bool canAirJump;   // havada ek zıplama hakkı
  
     void Start()
