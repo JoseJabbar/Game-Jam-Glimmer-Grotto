@@ -1,6 +1,8 @@
 using System.Collections;            // IEnumerator lives in this namespace
 using UnityEngine;
 using UnityEngine.SceneManagement;   // SceneManager lives in this namespace
+using TMPro;                         // TextMeshProUGUI lives in this namespace
+using UnityEngine.UI;   // For Image
 
 // GameSession: what the game remembers from one level to the next: for now,
 // Evren's lives. There is one GameSession in every level, but only one of them
@@ -11,7 +13,10 @@ public class GameSession : MonoBehaviour
 {
     [SerializeField] int playerLives = 3;     // lives at the start of a game
     [SerializeField] float deathDelay = 1f;   // seconds of falling before a reload
-
+    [SerializeField] int coinCount = 0;            // collected coins
+    [SerializeField] TextMeshProUGUI coinsText;    // Canvas'taki CoinsText
+    [SerializeField] Image[] heartImages;   // Sırasıyla Heart1, Heart2, Heart3
+    
     // Awake runs as soon as the object is created: before any Start.
     void Awake()
     {
@@ -29,6 +34,17 @@ public class GameSession : MonoBehaviour
             // The first one: keep it when scenes load.
             DontDestroyOnLoad(gameObject);
         }
+    }
+
+    void Start()
+    {
+        UpdateUI();
+    }
+
+    public void AddCoin(int amount = 1)
+    {
+        coinCount += amount;
+        UpdateUI();
     }
 
     // PlayerMovement calls this when Evren is caught. Public, so that other
@@ -60,6 +76,7 @@ public class GameSession : MonoBehaviour
     {
         // The short way of writing playerLives = playerLives - 1;
         playerLives--;
+        UpdateUI();
 
         // The same level again, from the start.
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
@@ -68,8 +85,28 @@ public class GameSession : MonoBehaviour
 
     void ResetGameSession()
     {
+        EnemyMovement.ResetMemory();
+        CoinPickup.ResetMemory();
+        ShortcutUnlock.ResetMemory();
+        
         // The first scene in the Scene List: Level1.
         SceneManager.LoadScene(0);
         Destroy(gameObject);
+    }
+
+    void UpdateUI()
+    {
+        for (int i = 0; i < heartImages.Length; i++)
+        {
+            if (heartImages[i] != null)
+            {
+                heartImages[i].enabled = (i < playerLives);
+            }
+        }
+
+        if (coinsText != null)
+        {
+            coinsText.text = coinCount.ToString();   // Simgenin yanında sadece sayı yazar
+        }
     }
 }
