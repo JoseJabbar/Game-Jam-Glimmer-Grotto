@@ -260,6 +260,7 @@ MonoBehaviour:
   runSpeed: 7
   jumpSpeed: 20
   climbSpeed: 5
+  canDoubleJump: 0
   deathKick: {x: 10, y: 20}
   bullet: {fileID: 1775796456312647797, guid: 9c0176be5ecb06f4dbaf31b77110890e, type: 3}
   gun: {fileID: 1013897675551908076}
