@@ -29,10 +29,17 @@ public class CoinPickup : MonoBehaviour
     void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Player")) return;   // only Evren collects coins
+     
+        PlayerMovement player = other.GetComponent<PlayerMovement>();
+        if (player == null || !player.IsAlive) return;
+     
         if (wasCollected) return;   // his second collider: the coin is taken already
  
         wasCollected = true;
         collectedCoins.Add(coinKey);
+
+        GameSession session = FindAnyObjectByType<GameSession>();
+        if (session != null) session.AddCoin(1);
  
         // A sound that outlives the coin. It is played where the camera is, so
         // that it is equally loud wherever the coin was.
