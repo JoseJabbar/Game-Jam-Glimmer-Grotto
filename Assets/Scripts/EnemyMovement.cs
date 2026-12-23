@@ -61,4 +61,9 @@ public class EnemyMovement : MonoBehaviour
             Instantiate(coinPrefab, transform.position, Quaternion.identity);
         }
     }
+
+ public static void ResetMemory()
+    {
+        defeatedEnemies.Clear();
+    }
 }
