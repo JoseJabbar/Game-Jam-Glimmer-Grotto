@@ -33,6 +33,12 @@ public class Bullet : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
+            EnemyMovement enemy = collision.gameObject.GetComponent<EnemyMovement>();
+            if (enemy != null)
+            {
+                enemy.DropCoin();
+            }
+         
             Destroy(collision.gameObject);   // the enemy is gone,
             Destroy(gameObject);             // and so is the star
             return;
