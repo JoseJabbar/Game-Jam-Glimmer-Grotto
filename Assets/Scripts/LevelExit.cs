@@ -9,7 +9,9 @@ using UnityEngine.SceneManagement;   // SceneManager lives in this namespace
 public class LevelExit : MonoBehaviour
 {
     [SerializeField] float levelLoadDelay = 1f;   // seconds, in real time
- 
+    [SerializeField] AudioClip exitSFX;
+    [SerializeField] float exitSfxVolume = 0.7f;
+
     bool isLeaving;   // true once Evren is on his way out: the door opens once
  
     // Unity sends this message when another collider enters this trigger.
@@ -19,6 +21,11 @@ public class LevelExit : MonoBehaviour
         if (isLeaving) return;   // his second collider, or a second visit: ignore it
  
         isLeaving = true;
+        if (exitSFX != null)
+        {
+            AudioSource.PlayClipAtPoint(exitSFX, Camera.main.transform.position, exitSfxVolume);
+        }
+
         StartCoroutine(LoadNextLevel());   // start it, and carry on at once
     }
  
@@ -33,7 +40,7 @@ public class LevelExit : MonoBehaviour
         int nextSceneIndex = currentSceneIndex + 1;
  
         // The Scene List holds sceneCountInBuildSettings scenes, numbered from 0.
-        // One past the last number? Then the game starts again at the first level.
+        // The game starts again at the first level.
         if (nextSceneIndex == SceneManager.sceneCountInBuildSettings)
         {
             nextSceneIndex = 0;
