@@ -151,3 +151,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 103805a370765a047bbb959f443a47bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelExit
+  levelLoadDelay: 1
+  exitSFX: {fileID: 8300000, guid: b3d147b028c230649aa6d77f6cabbe92, type: 3}
+  exitSfxVolume: 0.5

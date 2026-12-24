@@ -264,6 +264,8 @@ MonoBehaviour:
   deathKick: {x: 10, y: 20}
   bullet: {fileID: 1775796456312647797, guid: 9c0176be5ecb06f4dbaf31b77110890e, type: 3}
   gun: {fileID: 1013897675551908076}
+  dieSFX: {fileID: 8300000, guid: 44a732c360fbd774496dfa598d6b46ca, type: 3}
+  dieSfxVolume: 0.5
 --- !u!61 &3831350133626836492
 BoxCollider2D:
   m_ObjectHideFlags: 0

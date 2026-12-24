@@ -195,6 +195,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   moveSpeed: 1
+  coinPrefab: {fileID: 0}
+  deathSFX: {fileID: 8300000, guid: f3777c21c7616b14a850bcd4df247675, type: 3}
+  deathSfxVolume: 0.5
 --- !u!61 &8223778731086435896
 BoxCollider2D:
   m_ObjectHideFlags: 0
