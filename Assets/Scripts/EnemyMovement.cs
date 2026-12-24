@@ -11,7 +11,8 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] GameObject coinPrefab;   // Gloop ölünce düşecek Coin prefab'ı
     static readonly Dictionary<string, Vector2> defeatedEnemies = new Dictionary<string, Vector2>();
     string enemyKey;
- 
+    [SerializeField] AudioClip deathSFX;
+    [SerializeField] float deathSfxVolume = 0.5f;
     Rigidbody2D body;   // a Kinematic body: it moves only when we tell it to
  
     void Start()
@@ -27,7 +28,7 @@ public class EnemyMovement : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-     
+
         body = GetComponent<Rigidbody2D>();   // look it up once and keep it
         FlipFacing();   // face the way we start walking
     }
@@ -56,14 +57,21 @@ public class EnemyMovement : MonoBehaviour
     {
         defeatedEnemies[enemyKey] = transform.position;
 
+        if (deathSFX != null)
+        {
+            AudioSource.PlayClipAtPoint(deathSFX, Camera.main.transform.position, deathSfxVolume);
+        }
+
+
         if (coinPrefab != null)
         {
             Instantiate(coinPrefab, transform.position, Quaternion.identity);
         }
     }
 
- public static void ResetMemory()
+    public static void ResetMemory()
     {
         defeatedEnemies.Clear();
     }
+
 }
